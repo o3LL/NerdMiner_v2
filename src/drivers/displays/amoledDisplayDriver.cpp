@@ -31,10 +31,11 @@ TFT_eSprite background = TFT_eSprite(&tft);
 
 void amoledDisplay_Init(void)
 {
-#if TOUCH
+  // GPIO 38 is the PMIC (Power Management IC) enable pin
+  // This MUST be set HIGH before initialization to power the display
   pinMode(38, OUTPUT);
-  digitalWrite(38, OUTPUT);
-#endif
+  digitalWrite(38, HIGH);
+  
   rm67162_init();
   lcd_setRotation(LANDSCAPE);
 
